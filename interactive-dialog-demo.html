@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Interactive Dialog Examples</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .demo-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .demo-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .demo-header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .demo-header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .demo-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .demo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .demo-card h3 {
+            margin: 0 0 15px 0;
+            color: #1f2937;
+            font-size: 18px;
+        }
+
+        .demo-card p {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .demo-card button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .demo-card button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .demo-card button:active {
+            transform: scale(0.98);
+        }
+
+        .icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .section-title {
+            color: white;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 40px 0 25px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            margin: 15px 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+    </style>
+</head>
+<body>
+
+<div class="demo-container">
+    <!-- Header -->
+    <div class="demo-header">
+        <h1>✨ Interactive Dialog Demo</h1>
+        <p>Klik tombol di bawah untuk melihat berbagai jenis dialog yang tersedia</p>
+    </div>
+
+    <!-- Dialog Types Section -->
+    <div class="section-title">📋 Jenis-Jenis Dialog</div>
+
+    <div class="demo-grid">
+        <!-- Message Dialog -->
+        <div class="demo-card">
+            <span class="icon">💬</span>
+            <h3>Message Dialog</h3>
+            <p>Dialog sederhana untuk menampilkan pesan informasi</p>
+            <button onclick="demoMessage()">Tampilkan</button>
+        </div>
+
+        <!-- Confirmation Dialog -->
+        <div class="demo-card">
+            <span class="icon">⚠️</span>
+            <h3>Confirmation Dialog</h3>
+            <p>Dialog untuk konfirmasi aksi yang penting</p>
+            <button onclick="demoConfirm()">Tampilkan</button>
+        </div>
+
+        <!-- Success Dialog -->
+        <div class="demo-card">
+            <span class="icon">✅</span>
+            <h3>Success Dialog</h3>
+            <p>Dialog untuk menampilkan pesan sukses</p>
+            <button onclick="demoSuccess()">Tampilkan</button>
+        </div>
+
+        <!-- Form Dialog -->
+        <div class="demo-card">
+            <span class="icon">📝</span>
+            <h3>Form Dialog</h3>
+            <p>Dialog dengan form input yang dapat diisi</p>
+            <button onclick="demoForm()">Tampilkan</button>
+        </div>
+
+        <!-- Form Validation -->
+        <div class="demo-card">
+            <span class="icon">✔️</span>
+            <h3>Form with Validation</h3>
+            <p>Form dialog dengan validasi input otomatis</p>
+            <button onclick="demoFormValidation()">Tampilkan</button>
+        </div>
+
+        <!-- Danger Confirmation -->
+        <div class="demo-card">
+            <span class="icon">🗑️</span>
+            <h3>Danger Confirmation</h3>
+            <p>Dialog konfirmasi untuk aksi berbahaya</p>
+            <button onclick="demoDanger()">Tampilkan</button>
+        </div>
+    </div>
+
+    <!-- Usage Examples Section -->
+    <div class="section-title">💻 Contoh Kode</div>
+
+    <div style="background: white; border-radius: 15px; padding: 25px; margin-bottom: 30px;">
+        <h3 style="margin-top: 0; color: #1f2937;">Message Dialog</h3>
+        <div class="code-block">InteractiveDialog.message('Judul', 'Ini adalah pesan Anda');</div>
+
+        <h3 style="color: #1f2937;">Confirmation Dialog</h3>
+        <div class="code-block">InteractiveDialog.confirm(
+    'Konfirmasi',
+    'Apakah Anda yakin?',
+    function() {
+        console.log('Dikonfirmasi');
+    }
+);</div>
+
+        <h3 style="color: #1f2937;">Form Dialog</h3>
+        <div class="code-block">showForm('Form Title', [
+    {
+        id: 'username',
+        name: 'username',
+        label: 'Username',
+        type: 'text',
+        required: true
+    }
+], function(data) {
+    console.log('Form data:', data);
+});</div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="section-title">⭐ Fitur Unggulan</div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px;">
+        <div style="background: rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 20px; color: white;">
+            <h4 style="margin-top: 0;">🎬 Animasi Smooth</h4>
+            <p style="margin: 0; font-size: 14px;">Dialog muncul dengan animasi scale dan translate yang halus</p>
+        </div>
+        <div style="background: rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 20px; color: white;">
+            <h4 style="margin-top: 0;">🎨 Design Modern</h4>
+            <p style="margin: 0; font-size: 14px;">Gradient background dan rounded corners yang aesthetic</p>
+        </div>
+        <div style="background: rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 20px; color: white;">
+            <h4 style="margin-top: 0;">📱 Responsive</h4>
+            <p style="margin: 0; font-size: 14px;">Bekerja sempurna di semua ukuran layar</p>
+        </div>
+        <div style="background: rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 20px; color: white;">
+            <h4 style="margin-top: 0;">🔧 Easy to Use</h4>
+            <p style="margin: 0; font-size: 14px;">API yang sederhana dan mudah dipahami</p>
+        </div>
+        <div style="background: rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 20px; color: white;">
+            <h4 style="margin-top: 0;">✅ Form Validation</h4>
+            <p style="margin: 0; font-size: 14px;">Validasi input yang dapat dikustomisasi</p>
+        </div>
+        <div style="background: rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 20px; color: white;">
+            <h4 style="margin-top: 0;">🎯 Callback Support</h4>
+            <p style="margin: 0; font-size: 14px;">Event handler untuk submit dan cancel</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- Scripts -->
+<script src="js/interactive-dialog.js"></script>
+
+<script>
+// Demo Functions
+function demoMessage() {
+    InteractiveDialog.message(
+        'Informasi',
+        'Ini adalah dialog pesan sederhana. Anda dapat menampilkan pesan apapun di sini dengan judul yang sesuai.'
+    );
+}
+
+function demoConfirm() {
+    InteractiveDialog.confirm(
+        'Konfirmasi Aksi',
+        'Apakah Anda yakin ingin melanjutkan aksi ini?',
+        function() {
+            InteractiveDialog.message('Sukses', 'Aksi telah dikonfirmasi dan dieksekusi!');
+        },
+        {
+            type: 'primary',
+            okText: 'Ya, Lanjutkan',
+            cancelText: 'Batal'
+        }
+    );
+}
+
+function demoSuccess() {
+    InteractiveDialog.message(
+        '✅ Berhasil!',
+        'Operasi telah berhasil dilakukan. Data Anda telah tersimpan dengan baik.'
+    );
+}
+
+function demoForm() {
+    showForm('Daftar User Baru', [
+        {
+            id: 'fullname',
+            name: 'fullname',
+            label: 'Nama Lengkap',
+            type: 'text',
+            placeholder: 'Masukkan nama Anda',
+            required: true
+        },
+        {
+            id: 'email',
+            name: 'email',
+            label: 'Email',
+            type: 'email',
+            placeholder: 'example@email.com',
+            required: true
+        },
+        {
+            id: 'department',
+            name: 'department',
+            label: 'Departemen',
+            type: 'select',
+            required: true,
+            options: [
+                { value: '', label: '-- Pilih Departemen --' },
+                { value: 'admin', label: 'Administrasi' },
+                { value: 'sales', label: 'Penjualan' },
+                { value: 'support', label: 'Dukungan Pelanggan' },
+                { value: 'it', label: 'IT & Teknologi' }
+            ]
+        },
+        {
+            id: 'notes',
+            name: 'notes',
+            label: 'Catatan (Opsional)',
+            type: 'textarea',
+            placeholder: 'Masukkan catatan tambahan...'
+        }
+    ], function(data) {
+        console.log('Form Data:', data);
+        InteractiveDialog.message(
+            'Form Submitted',
+            'Data form telah diterima:\n\n' +
+            'Nama: ' + data.fullname + '\n' +
+            'Email: ' + data.email + '\n' +
+            'Departemen: ' + data.department
+        );
+    });
+}
+
+function demoFormValidation() {
+    showForm('Registrasi Akun', [
+        {
+            id: 'username',
+            name: 'username',
+            label: 'Username (min. 4 karakter)',
+            type: 'text',
+            placeholder: 'Pilih username unik',
+            required: true
+        },
+        {
+            id: 'password',
+            name: 'password',
+            label: 'Password (min. 8 karakter)',
+            type: 'password',
+            placeholder: 'Masukkan password yang kuat',
+            required: true
+        },
+        {
+            id: 'password_confirm',
+            name: 'password_confirm',
+            label: 'Konfirmasi Password',
+            type: 'password',
+            placeholder: 'Ulangi password Anda',
+            required: true
+        }
+    ], function(data) {
+        InteractiveDialog.message(
+            'Registrasi Berhasil',
+            'Akun Anda telah berhasil dibuat. Silakan login dengan username: ' + data.username
+        );
+    }, {
+        validate: function(data) {
+            if (data.username.length < 4) {
+                alert('Username minimal 4 karakter');
+                return false;
+            }
+            if (data.password.length < 8) {
+                alert('Password minimal 8 karakter');
+                return false;
+            }
+            if (data.password !== data.password_confirm) {
+                alert('Password tidak cocok');
+                return false;
+            }
+            return true;
+        }
+    });
+}
+
+function demoDanger() {
+    InteractiveDialog.confirm(
+        'Hapus Item',
+        'Item yang dihapus tidak dapat dipulihkan. Apakah Anda yakin ingin melanjutkan?',
+        function() {
+            InteractiveDialog.message(
+                'Item Terhapus',
+                'Item telah berhasil dihapus dari sistem.'
+            );
+        },
+        {
+            type: 'danger',
+            icon: '🗑️',
+            okText: 'Hapus Sekarang',
+            cancelText: 'Batal'
+        }
+    );
+}
+</script>
+
+</body>
+</html>
